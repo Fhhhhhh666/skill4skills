@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Help"
+  short_description: "Explain how to use a named local Agent Skill"
+  default_prompt: "Use -help to explain how a named local Agent Skill works."

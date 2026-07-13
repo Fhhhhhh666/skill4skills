@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Search"
+  short_description: "Find and rank local or remote Agent Skills"
+  default_prompt: "Use -search to find the best Agent Skills for my task."
