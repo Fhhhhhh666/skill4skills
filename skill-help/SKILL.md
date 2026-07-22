@@ -1,6 +1,7 @@
 ---
 name: skill-help
 description: Locate a named local Agent Skill and explain its purpose, triggers, inputs, workflow, resources, examples, limitations, and usage without executing it. Use when the user requests help, documentation, instructions, or usage details for a specific skill, especially with -n or phrases such as "如何使用某个 skill".
+allowed-tools: Read, Glob, Grep, Bash(python *), Bash(python3 *)
 ---
 
 # Skill Help
@@ -9,14 +10,13 @@ Explain one named local Agent Skill. Inspect only; never execute the target skil
 
 ## Workflow
 
-1. Require an exact skill name through `-n` or an unambiguous natural-language equivalent. Return `E_USAGE` when absent.
-2. Resolve roots in order: explicit `-path`, `SKILL_PATHS`, `$CODEX_HOME/skills`, `~/.codex/skills`, `~/.claude/skills`, `~/.agents/skills`.
-3. Run `scripts/inspect_skill.py -n NAME --json`; pass each explicit root with `-path`.
-4. Match frontmatter `name`, not merely the directory name.
-5. Return `E_AMBIGUOUS_NAME` for multiple exact matches and require a path choice.
-6. Show up to five name suggestions for no exact match; never select one automatically.
-7. Explain description, triggers, inputs, workflow, resources, examples, requirements, limits, and source with [the output schema](references/output-schema.md).
-8. Say `Not documented` for absent information. Never invent commands, parameters, dependencies, or capabilities.
+1. Parse parameters from the prompt:
+   - `-n [NAME]` is required. Parse the exact Skill name; when it is absent, return this Skill's usage instructions.
+   - `-path [PATH]` is optional. Parse the supplied path or paths; when absent, set `[PATH]` to empty. Do not pass `-path` to the script; it then resolves its default roots in order: `SKILL_PATHS`, `$CODEX_HOME/skills`, `~/.codex/skills`, `~/.claude/skills`, `~/.agents/skills`.
+   - Infer and directly replace each non-empty `[PATH]` with its Skill storage directory. Do not call any tool to locate, verify, or further search for that directory. For example, infer and replace `C:\Users\abc\tool\skills\skill-help\agents` with `C:\Users\abc\tool\skills`.
+2. Run `scripts/inspect_skill.py -n NAME --json`; pass each parsed path with `-path` only when `[PATH]` is not empty.
+   - The script returns JSON. On success, it returns `status`, `name`, `description`, `path`, `valid`, `validation_warnings`, `sections`, `headings`, `searched_sources`, `warnings`, `errors`, and `resources`; `resources` always lists files in `scripts`, `references`, and `assets`. On failure, it returns `status`, `name`, `searched_sources`, `results`, `warnings`, and `errors`; not-found results also include `suggestions`.
+3. Analyze the output from `scripts/inspect_skill.py` and present the result using [the output schema](references/output-schema.md): first answer the user's question directly; then, honestly and rigorously, use only documented evidence to explain the Skill's purpose, its relationship to the author's current task, and the ways it may help. Clearly label inferences, state `Not documented` for absent information, and do not invent capabilities or task context.
 
 ## Boundaries
 
@@ -34,4 +34,3 @@ Correct: two exact matches produce `E_AMBIGUOUS_NAME` rather than silently prefe
 Incorrect: run `scripts/install.py --help` merely to explain the skill.
 
 Incorrect: infer Windows compatibility when the skill documents only Bash.
-
