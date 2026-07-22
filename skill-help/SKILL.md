@@ -25,12 +25,4 @@ Explain one named local Agent Skill. Inspect only; never execute the target skil
 - Never run scripts to infer behavior.
 - Report documentation/script inconsistencies and require verification before execution.
 
-## Examples
 
-Correct: `skill-help -n pdf-processing` explains the exact local skill and cites its path.
-
-Correct: two exact matches produce `E_AMBIGUOUS_NAME` rather than silently preferring Codex or Claude.
-
-Incorrect: run `scripts/install.py --help` merely to explain the skill.
-
-Incorrect: infer Windows compatibility when the skill documents only Bash.
