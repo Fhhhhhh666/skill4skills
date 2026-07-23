@@ -18,7 +18,7 @@ Explain one named local Agent Skill. Inspect only; never execute the target skil
    - The script returns JSON. On success, it returns `status`, `name`, `description`, `path`, `valid`, `validation_warnings`, `sections`, `headings`, `searched_sources`, `warnings`, `errors`, and `resources`; `resources` always lists files in `scripts`, `references`, and `assets`. On failure, it returns `status`, `name`, `searched_sources`, `results`, `warnings`, and `errors`; not-found results also include `suggestions`.
 3. Analyze the output from `scripts/inspect_skill.py` and present the result using [the output schema](references/output-schema.md): first answer the user's question directly; then, honestly and rigorously, use only documented evidence to explain the Skill's purpose, its relationship to the author's current task, and the ways it may help. Clearly label inferences, state `Not documented` for absent information, and do not invent capabilities or task context.
 
-## Boundaries
+## Guardrails
 
 - Read the complete `SKILL.md` and list direct files under `scripts/`, `references/`, and `assets/` when helpful.
 - Read a directly referenced file only when necessary; reject paths outside the skill root and do not recursively follow references.
