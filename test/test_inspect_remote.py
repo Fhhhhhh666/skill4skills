@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -14,6 +15,7 @@ URLS = [
     "https://raw.githubusercontent.com/0pen-Sourcer/Hearth/"
     "main/hearth/skills/make-pptx/SKILL.md"
 ]
+WORKERS = 5
 
 
 TEST_DIR = Path(__file__).resolve().parent
@@ -23,10 +25,17 @@ OUTPUT = TEST_DIR / "inspect_remote-output.json"
 
 
 def main():
-    command = [sys.executable, str(SCRIPT), "--json"]
+    command = [
+        sys.executable,
+        str(SCRIPT),
+        "--json",
+        "--workers",
+        str(WORKERS),
+    ]
     for url in URLS:
         command.extend(["--url", url])
 
+    started = time.monotonic()
     try:
         completed = subprocess.run(
             command,
@@ -53,7 +62,14 @@ def main():
         }
         exit_code = 124
 
-    payload["test_configuration"] = {"urls": URLS}
+    payload["benchmark"] = {
+        "wall_clock_ms": round((time.monotonic() - started) * 1000, 3),
+        "network_timings": payload.get("network_timings", []),
+    }
+    payload["test_configuration"] = {
+        "urls": URLS,
+        "workers": WORKERS,
+    }
     OUTPUT.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

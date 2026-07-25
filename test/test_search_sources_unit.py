@@ -260,6 +260,25 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("Never use `site:github.com`", text)
         self.assertIn("select no more than five", text.lower())
 
+    def test_output_schema_requires_unified_bilingual_templates(self):
+        skill = (PROJECT_ROOT / "skill-search" / "SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        schema = (
+            PROJECT_ROOT / "skill-search" / "references" / "output-schema.md"
+        ).read_text(encoding="utf-8")
+        for heading in ("## Chinese template", "## English template"):
+            self.assertIn(heading, schema)
+        self.assertNotIn("## Chinese Local template", schema)
+        self.assertNotIn("## Chinese Remote template", schema)
+        self.assertNotIn("## English Local template", schema)
+        self.assertNotIn("## English Remote template", schema)
+        self.assertIn("Preserve every heading, field, table column", schema)
+        self.assertIn("never render both", schema)
+        self.assertIn("fixed Chinese or English unified template", skill)
+        self.assertIn("must use the same headings, fields", skill)
+        self.assertIn("exactly once", skill)
+
 
 if __name__ == "__main__":
     unittest.main()
