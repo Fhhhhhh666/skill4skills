@@ -15,7 +15,15 @@ Relevance measures task fit only and determines ranking.
 | Environment compatibility | 0–10 | Documented requirements fit the current agent, OS, and tools |
 | Specification validity | 0–5 | Name, directory, description, and frontmatter are valid |
 
-Treat relevance below 40 as a weak match, not a recommendation.
+For every category, use only `0`, half of the category maximum, or the full category maximum: `0` for no evidence, half for partial/indirect evidence, and full for explicit complete evidence. Use the lower anchor when uncertain.
+
+Apply these caps after summing:
+
+- Cap at `39` when inspected evidence does not show the core requested capability.
+- Cap at `59` when the Skill performs only a supporting subtask.
+- Cap at `69` when a required input, platform, runtime, or dependency is undocumented.
+
+Interpret Relevance as: `80–100` strong match; `60–79` relevant with stated gaps; `40–59` weak/partial match; `0–39` no demonstrated match and normally omit.
 
 ## Documented quality (0–100)
 
@@ -33,10 +41,15 @@ Documented quality measures how clearly and safely the candidate is specified. I
 
 Award points only for documented evidence. A valid frontmatter alone does not establish workflow clarity, recovery behavior, boundaries, or resource integration.
 
+For every category, use only `0`, half of the category maximum, or the full category maximum. Apply these caps after summing:
+
+- Cap at `20` when the Skill has metadata and description but no operational body.
+- Cap at `49` when no ordered workflow is documented.
+- Cap at `69` when execution depends on a missing, unreadable, or unexplained resource.
+- Cap at `79` when a required runtime, dependency, credential, or setup condition is missing.
+
+Interpret Documented quality as: `80–100` strongly specified; `60–79` usable with gaps; `40–59` incomplete; `0–39` poorly specified.
+
 ## Ranking and reporting
-
-The Agent performs rough semantic recall before calling either inspection script. The scripts do not calculate relevance, lexical, or quality scores and do not rank results.
-
-After inspecting the returned content, sort candidates by Relevance, then Documented quality, then Skill name and source path for a stable tie-break. A higher Documented quality score must not move a less relevant candidate ahead of a more relevant one.
 
 Report both scores and their evidence separately. Do not describe Documented quality as a security, trust, maintenance, or performance score.

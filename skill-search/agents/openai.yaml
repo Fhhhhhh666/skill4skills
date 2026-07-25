@@ -1,4 +1,4 @@
 interface:
   display_name: "Skill Search"
   short_description: "Find and rank local or remote Agent Skills"
-  default_prompt: "Find the best Agent Skills for my task. Let the Agent discover up to ten candidates, inspect selected local folders or concrete remote URLs, then score and rank the evidence."
+  default_prompt: "Find the best Agent Skills for my task. For remote discovery, call the five source-specific search scripts in order before any native web fallback, shortlist up to five concrete URLs for static inspection, then apply final relevance and documented-quality scoring."

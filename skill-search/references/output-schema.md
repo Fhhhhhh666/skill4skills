@@ -13,8 +13,10 @@ Inspected: <fetched count>; matches: <count>
 |---:|---|---:|---:|---|---|---|
 
 ### 1. <skill-name>
-- Why it matches: <evidence>
-- Documented quality: <score>/100 — <documented evidence>; <Not documented items>
+- Relevance: <score>/100 (<strong|relevant with gaps|weak/partial>) — <category points>; cap: <applied cap or none>
+- Why it matches: <direct inspected evidence>
+- Documented quality: <score>/100 (<strongly specified|usable with gaps|incomplete|poorly specified>) — <category points>; cap: <applied cap or none>
+- Not documented: <missing evidence or none>
 - Usage: <invocation and inputs>
 - Limits: <documented limits or unknowns>
 - Specification: valid or warnings
@@ -22,7 +24,7 @@ Inspected: <fetched count>; matches: <count>
 
 ## Remote
 
-Set `Source` to `Agent discovery + static inspection` when URLs came from the native discovery phase, or `User-provided URL + static inspection` when the user supplied them. Add `Validation` and `Security` columns. End with:
+Set `Source` to `Source-specific search + static inspection` when candidates came from dedicated source scripts, `Native web fallback + static inspection` when last-resort native discovery was required, or `User-provided URL + static inspection` when the user supplied them. For mixed discovery, list each applicable label. Add `Validation` and `Security` columns. State which source scripts were attempted, how many unique records each contributed, and whether native fallback was used. End with:
 
 > Remote results received static inspection only. They were not installed or executed. Review licenses, scripts, dependencies, and repository trust before installation.
 
@@ -30,6 +32,8 @@ Set `Source` to `Agent discovery + static inspection` when URLs came from the na
 
 - `Relevance` measures fit for the current task and controls rank.
 - `Documented quality` measures only evidence available in `SKILL.md` and directly listed resources; it is not a security, trust, maintenance, or performance score.
+- Never display the Discovery shortlist score as a final score.
+- Show category points and every cap that changes a raw total.
 - Use `Not documented` for missing evidence. Do not infer capabilities, fallbacks, limits, or resource behavior.
 
 ## Errors
