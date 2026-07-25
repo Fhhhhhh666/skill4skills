@@ -275,6 +275,15 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertNotIn("## English Remote template", schema)
         self.assertIn("Preserve every heading, field, table column", schema)
         self.assertIn("never render both", schema)
+        self.assertIn(
+            "- **使用方法：**\n\n```text\n$[SKILL_NAME] [CONCRETE_REQUEST]\n```",
+            schema,
+        )
+        self.assertIn(
+            "- **Usage:**\n\n```text\n$[SKILL_NAME] [CONCRETE_REQUEST]\n```",
+            schema,
+        )
+        self.assertIn("independent fenced `text` code block", schema)
         self.assertIn("fixed Chinese or English unified template", skill)
         self.assertIn("must use the same headings, fields", skill)
         self.assertIn("exactly once", skill)

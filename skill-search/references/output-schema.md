@@ -33,7 +33,9 @@ template choice is output language.
    resources. Put every missing capability in `未记录/Not documented`.
 10. Convert script and inspection failures into concise natural language in
     `搜索说明/Search notes`. Never expose internal error codes to the user.
-11. Keep the invocation example on one line and use the exact Skill name:
+11. Put the invocation example in an independent fenced `text` code block so
+    it is directly copyable. The block must contain exactly one line, use the
+    exact Skill name, and contain no prose or comments:
     `$[SKILL_NAME] [CONCRETE_REQUEST]`.
 12. Use these fixed search-mode values:
     - Chinese: `本地检查`, `专用来源搜索 + 静态检查`,
@@ -56,11 +58,11 @@ template choice is output language.
 - **搜索来源：** [LOCAL_PATHS_AND_OR_REMOTE_SOURCES]
 - **来源执行：** [SOURCE_SCRIPT_COUNTS_OR_无]
 
-| 排名 | Skill | 相关度 | 文档质量 | 用途 | 使用方法 | 来源 | Stars | 安全状态 |
-|---:|---|---:|---:|---|---|---|---|---|
-| [RANK] | `[SKILL_NAME]` | [RELEVANCE]/100 | [DOCUMENTED_QUALITY]/100 | [PURPOSE] | `$[SKILL_NAME] [CONCRETE_REQUEST]` | [ABSOLUTE_PATH_OR_URL] | [如果是github仓库则显示stars数量, 否则显示无] | [本地文件，仅检查未执行 / 远程内容，仅静态检查未安装或执行] |
+| 排名 | Skill | 相关度 | 文档质量 | 用途 | 来源 | Stars |
+|---:|---|---:|---:|---|---|---|
+| [RANK] | `[SKILL_NAME]` | [RELEVANCE]/100 | [DOCUMENTED_QUALITY]/100 | [PURPOSE] | [ABSOLUTE_PATH_OR_URL] | [如果是github仓库则显示stars数量, 否则显示无] |
 
-[NO-MATCH ROW: `| — | 未找到符合证据要求的 Skill | — | — | — | — | — | — | 仅检查，未执行 |`]
+[NO-MATCH ROW: `| — | 未找到符合证据要求的 Skill | — | — | — | — | — |`]
 
 ### [RANK]. `[SKILL_NAME]`
 
@@ -70,7 +72,11 @@ template choice is output language.
 - **文档质量：** [DOCUMENTED_QUALITY]/100 — 前置信息与触发 [FRONTMATTER]/15；工作流清晰度 [CLARITY]/20；失败模式与恢复 [RECOVERY]/20；边界与禁止事项 [BOUNDARIES]/15；输入输出可执行性 [IO]/15；资源整合 [RESOURCES]/10；运行时适配 [RUNTIME]/5；封顶：[CAP_OR_无]
 - **质量依据：** [DIRECT_DOCUMENTATION_EVIDENCE]
 - **未记录：** [MISSING_EVIDENCE_OR_无]
-- **使用方法：** `$[SKILL_NAME] [CONCRETE_REQUEST]`
+- **使用方法：**
+
+```text
+$[SKILL_NAME] [CONCRETE_REQUEST]
+```
 - **限制：** [DOCUMENTED_LIMITS_OR_未知]
 - **来源：** [ABSOLUTE_PATH_OR_URL]
 
@@ -91,11 +97,11 @@ template choice is output language.
 - **Sources attempted:** [SOURCE_SCRIPT_COUNTS_OR_None]
 
 
-| Rank | Skill | Relevance | Documented quality | Purpose | How to use | Source | Stars | Security |
-|---:|---|---:|---:|---|---|---|---|---|
-| [RANK] | `[SKILL_NAME]` | [RELEVANCE]/100 | [DOCUMENTED_QUALITY]/100 | [PURPOSE] | `$[SKILL_NAME] [CONCRETE_REQUEST]` | [ABSOLUTE_PATH_OR_URL] | [If it's a GitHub repository, show the number of stars; otherwise, show "None"] | [Local file; inspected but not executed / Remote content; static inspection only, not installed or executed] |
+| Rank | Skill | Relevance | Documented quality | Purpose | Source | Stars |
+|---:|---|---:|---:|---|---|---|---|
+| [RANK] | `[SKILL_NAME]` | [RELEVANCE]/100 | [DOCUMENTED_QUALITY]/100 | [PURPOSE] | [ABSOLUTE_PATH_OR_URL] | [If it's a GitHub repository, show the number of stars; otherwise, show "None"] |
 
-[NO-MATCH ROW: `| — | No Skill met the evidence requirements | — | — | — | — | — | — | Inspected only; not executed |`]
+[NO-MATCH ROW: `| — | No Skill met the evidence requirements | — | — | — | — | — |`]
 
 ### [RANK]. `[SKILL_NAME]`
 
@@ -105,7 +111,11 @@ template choice is output language.
 - **Documented quality:** [DOCUMENTED_QUALITY]/100 — Frontmatter and triggers [FRONTMATTER]/15; workflow clarity [CLARITY]/20; failure modes and recovery [RECOVERY]/20; boundaries and prohibited actions [BOUNDARIES]/15; actionable inputs and outputs [IO]/15; resource integration [RESOURCES]/10; runtime neutrality [RUNTIME]/5; cap: [CAP_OR_none]
 - **Quality evidence:** [DIRECT_DOCUMENTATION_EVIDENCE]
 - **Not documented:** [MISSING_EVIDENCE_OR_None]
-- **Usage:** `$[SKILL_NAME] [CONCRETE_REQUEST]`
+- **Usage:**
+
+```text
+$[SKILL_NAME] [CONCRETE_REQUEST]
+```
 - **Limits:** [DOCUMENTED_LIMITS_OR_Unknown]
 - **Source:** [ABSOLUTE_PATH_OR_URL]
 
