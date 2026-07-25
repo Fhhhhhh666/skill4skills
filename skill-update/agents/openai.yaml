@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Update"
+  short_description: "Safely update Git-backed Skill repositories"
+  default_prompt: "Use $skill-update -path C:\\path\\to\\skills to update every Git-backed Skill safely."

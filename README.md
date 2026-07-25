@@ -22,6 +22,12 @@
 
 > 搜索结果衡量的是与当前任务的匹配度，而不是对 Skill 整体质量的绝对评价。
 
+### `skill-update`
+
+更新指定目录下所有由 Git 管理的 Skill。它会递归识别 `SKILL.md`、合并属于同一仓库的 Skill，并只执行安全的快进更新；存在本地修改、分叉历史、缺少上游或非 Git 安装时会跳过并说明原因。
+
+适用场景：`skill-update -path ~/.agents/skills`、`更新 C:\path\to\skills 下的所有 Skill`。
+
 ## 安装与部署
 
 本仓库采用 [Agent Skills 规范](https://github.com/agentskills/agentskills)：每个技能以包含 `SKILL.md` 的目录为单位发布。
@@ -37,7 +43,8 @@
    ```text
    skill4skills/
    ├── skill-help/     → ~/.agents/skills/skill-help/
-   └── skill-search/   → ~/.agents/skills/skill-search/
+   ├── skill-search/   → ~/.agents/skills/skill-search/
+   └── skill-update/   → ~/.agents/skills/skill-update/
    ```
 
    常见位置包括：
@@ -54,14 +61,13 @@
 
 ### 更新
 
-若直接复制部署，请在拉取更新后再次同步对应目录：
+对于以 Git 仓库或目录联接方式部署的 Skill，可以使用：
 
-```bash
-cd skill4skills
-git pull
+```text
+$skill-update -path "/path/to/skills"
 ```
 
-未来的 `skill-update` 会把这一同步步骤自动化。
+`skill-update` 不会覆盖本地修改，也不会强制处理已经分叉的分支。直接复制且没有保留 Git 元数据的 Skill 无法确定上游来源，需要手动同步。
 
 ## 使用示例
 
@@ -81,17 +87,16 @@ git pull
 在 /path/to/skills 目录中找与代码审查有关的 skill。
 ```
 
+```text
+$skill-update -path "/path/to/skills"
+```
+
 ## 设计原则
 
 - **先发现，再执行**：发现和说明远程 Skill 时不执行其中的脚本、不自动安装，也不暴露本地敏感信息。
 - **以证据排序**：匹配判断来自 Skill 的 `SKILL.md`，而不是仅凭目录名或猜测。
 - **尊重多平台**：识别常见 Agent 技能目录，并为更好的跨平台管理做准备。
 - **小而可组合**：每个能力都是独立的 Agent Skill，可按需要部署与迭代。
-
-## 即将到来
-
-- **`skill-update`**：更新并同步各个 Skill 包，减少多处分别更新的负担。
-- **`skill-format`**：帮助管理跨平台 Skill 的使用与兼容性，降低不同 Agent 生态之间的迁移成本。
 
 ## 路线图
 
